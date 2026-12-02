@@ -9,9 +9,9 @@
 
 .home-page h1 {
     font-family: "Monsieur La Doulaise", cursive;
-    font-size: clamp(20rem);
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
     font-weight: 400;
-    line-height: 0.8;
+    line-height: 0.9;
     letter-spacing: 1px;
     margin-bottom: 30px;
 }
@@ -41,6 +41,212 @@
 
 .home-page section:nth-of-type(even) {
     background: var(--branco);
+}
+
+.home-page #Sobre.sobre-section {
+    position: relative;
+    padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 5rem);
+    overflow: hidden;
+    background-color: var(--branco);
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(248, 245, 246, 0.94) 0%,
+            rgba(248, 245, 246, 0.85) 18%,
+            rgba(248, 245, 246, 0.85) 82%,
+            rgba(248, 245, 246, 0.96) 100%
+        ),
+        radial-gradient(
+            circle at 22% 50%,
+            rgba(217, 197, 208, 0.24) 0%,
+            transparent 55%
+        ),
+        url("/fundo-seccao.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.home-page .sobre-container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(270px, 370px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 5.5vw, 5rem);
+}
+
+.home-page .sobre-media {
+    display: flex;
+    justify-content: center;
+    padding: 14px;
+}
+
+.home-page .sobre-photo-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 4 / 5;
+}
+
+.home-page .sobre-frame-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    pointer-events: none;
+    transition: transform 0.45s ease;
+}
+
+.home-page .sobre-frame-gold {
+    background: linear-gradient(
+        145deg,
+        rgba(184, 154, 104, 0.16),
+        rgba(217, 197, 208, 0.12)
+    );
+    border: 1.5px solid rgba(184, 154, 104, 0.55);
+    transform: rotate(-4deg) translate(-8px, -6px);
+    z-index: 1;
+}
+
+.home-page .sobre-frame-rose {
+    background: linear-gradient(
+        155deg,
+        rgba(217, 197, 208, 0.78),
+        rgba(191, 163, 178, 0.45)
+    );
+    border: 1px solid rgba(166, 111, 137, 0.22);
+    transform: rotate(4.5deg) translate(10px, 8px);
+    z-index: 1;
+}
+
+.home-page .sobre-photo-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--rosa-claro);
+    border: 3px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 20px 45px rgba(58, 36, 64, 0.14);
+}
+
+.home-page .sobre-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.55s ease;
+}
+
+.home-page .sobre-photo-wrapper:hover .sobre-frame-gold {
+    transform: rotate(-5.5deg) translate(-11px, -8px);
+}
+
+.home-page .sobre-photo-wrapper:hover .sobre-frame-rose {
+    transform: rotate(6deg) translate(13px, 10px);
+}
+
+.home-page .sobre-photo-wrapper:hover .sobre-photo {
+    transform: scale(1.025);
+}
+
+.home-page .sobre-content {
+    text-align: left;
+}
+
+.home-page .sobre-greeting {
+    font-family: "Allura", cursive;
+    font-size: clamp(2.45rem, 4.3vw, 3.4rem);
+    font-weight: 400;
+    color: var(--roxo);
+    line-height: 1;
+    margin: 0 0 0.2rem;
+}
+
+.home-page .sobre-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+    font-weight: 700;
+    color: var(--roxo);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+}
+
+.home-page .sobre-divider {
+    display: block;
+    width: min(100%, 420px);
+    height: 1.5px;
+    margin: 0 0 1.5rem;
+    background: linear-gradient(
+        90deg,
+        var(--dourado) 0%,
+        var(--rosa-escuro) 60%,
+        rgba(166, 111, 137, 0) 100%
+    );
+    border-radius: 999px;
+}
+
+.home-page .sobre-bio {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(0.96rem, 1.15vw, 1.04rem);
+    font-weight: 400;
+    line-height: 1.82;
+    color: var(--texto-suave);
+    max-width: 52ch;
+    margin: 0 0 2rem;
+}
+
+.home-page .sobre-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.home-page .sobre-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 2.15rem;
+    border-radius: 999px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.home-page .sobre-btn-primary {
+    background: var(--roxo);
+    color: var(--branco-puro);
+    border: 1.5px solid var(--roxo);
+    box-shadow: 0 10px 24px rgba(58, 36, 64, 0.16);
+}
+
+.home-page .sobre-btn-primary:hover {
+    background: var(--rosa-escuro);
+    border-color: var(--rosa-escuro);
+    color: var(--branco-puro);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(166, 111, 137, 0.28);
+}
+
+.home-page .sobre-btn-secondary {
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--roxo);
+    border: 1.5px solid var(--roxo);
+}
+
+.home-page .sobre-btn-secondary:hover {
+    background: var(--roxo);
+    color: var(--branco-puro);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(58, 36, 64, 0.14);
 }
 
 .home-page .section-title {
@@ -204,9 +410,663 @@
     animation: aparecer 0.8s ease forwards;
 }
 
+/* ==================================================
+   CABEÇALHO EDITORIAL COMPARTILHADO
+================================================== */
+
+.home-page .section-editorial-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.home-page .section-kicker {
+    display: inline-block;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rosa-escuro);
+    margin-bottom: 0.65rem;
+}
+
+.home-page .section-editorial-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.1rem, 4vw, 3.05rem);
+    font-weight: 700;
+    color: var(--roxo);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.1rem;
+}
+
+.home-page .section-editorial-divider {
+    display: block;
+    width: 110px;
+    height: 1.5px;
+    margin: 0 auto 1.25rem;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--dourado) 30%,
+        var(--rosa-escuro) 70%,
+        transparent 100%
+    );
+    border-radius: 999px;
+}
+
+.home-page .section-editorial-subtitle {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(0.95rem, 1.15vw, 1.03rem);
+    line-height: 1.78;
+    color: var(--texto-suave);
+    margin: 0 auto;
+    max-width: 56ch;
+}
+
+/* ==================================================
+   SEÇÃO 1 — ATUAÇÃO (FRONT-END & DESIGN)
+================================================== */
+
+.home-page #Projetos.atuacao-section {
+    position: relative;
+    padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 5rem);
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        #F8F5F6 0%,
+        #EFE5EC 50%,
+        #F5EEF2 100%
+    );
+    border-top: 1px solid rgba(166, 111, 137, 0.1);
+}
+
+.home-page .atuacao-container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.home-page .atuacao-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+.home-page .atuacao-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(166, 111, 137, 0.18);
+    border-radius: 24px;
+    padding: clamp(1.85rem, 3vw, 2.5rem);
+    box-shadow: 0 14px 36px rgba(58, 36, 64, 0.07);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.home-page .atuacao-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(184, 154, 104, 0.65) 35%,
+        rgba(166, 111, 137, 0.65) 65%,
+        transparent 100%
+    );
+    opacity: 0.7;
+    transition: opacity 0.35s ease;
+}
+
+.home-page .atuacao-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(166, 111, 137, 0.36);
+    box-shadow: 0 20px 44px rgba(58, 36, 64, 0.11);
+}
+
+.home-page .atuacao-card:hover::before {
+    opacity: 1;
+}
+
+.home-page .atuacao-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.35rem;
+}
+
+.home-page .atuacao-icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg,
+        rgba(217, 197, 208, 0.45),
+        rgba(184, 154, 104, 0.16)
+    );
+    border: 1px solid rgba(166, 111, 137, 0.18);
+    color: var(--roxo);
+}
+
+.home-page .atuacao-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.home-page .atuacao-index {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: rgba(184, 154, 104, 0.72);
+    line-height: 1;
+}
+
+.home-page .atuacao-card-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.4rem, 2.2vw, 1.65rem);
+    font-weight: 700;
+    color: var(--roxo);
+    margin: 0 0 0.85rem;
+    line-height: 1.2;
+}
+
+.home-page .atuacao-card-desc {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--texto-suave);
+    margin: 0 0 1.4rem;
+}
+
+.home-page .atuacao-list {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(166, 111, 137, 0.14);
+}
+
+.home-page .atuacao-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--texto);
+}
+
+.home-page .atuacao-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.56em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dourado), var(--rosa-escuro));
+}
+
+.home-page .atuacao-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.95rem;
+    padding-top: 0.5rem;
+}
+
+.home-page .atuacao-stack-label {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.home-page .atuacao-stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.home-page .atuacao-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(166, 111, 137, 0.22);
+    color: var(--roxo);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.86rem;
+    font-weight: 500;
+    box-shadow: 0 6px 16px rgba(58, 36, 64, 0.04);
+    transition: var(--transicao);
+}
+
+.home-page .atuacao-pill:hover {
+    background: var(--roxo);
+    border-color: var(--roxo);
+    color: var(--branco-puro);
+    transform: translateY(-2px);
+}
+
+/* ==================================================
+   SEÇÃO 2 — PROJETO EM DESTAQUE (PORTAL SEBASTIANA)
+================================================== */
+
+.home-page #Destaque.destaque-section {
+    position: relative;
+    padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 5rem);
+    overflow: hidden;
+    background-color: var(--branco);
+    background-image:
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(217, 197, 208, 0.28) 0%,
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 88% 75%,
+            rgba(184, 154, 104, 0.14) 0%,
+            transparent 45%
+        );
+    border-top: 1px solid rgba(166, 111, 137, 0.1);
+}
+
+.home-page .destaque-container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.home-page .destaque-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+/* Mockup Editorial de Navegador */
+.home-page .destaque-media {
+    position: relative;
+}
+
+.home-page .browser-mockup {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--branco-puro);
+    border: 1px solid rgba(166, 111, 137, 0.24);
+    box-shadow: 0 24px 55px rgba(58, 36, 64, 0.12);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.home-page .browser-mockup:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 65px rgba(58, 36, 64, 0.16);
+}
+
+.home-page .browser-mockup-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem 1.1rem;
+    background: linear-gradient(180deg, #FBF8FA 0%, #F3EAF0 100%);
+    border-bottom: 1px solid rgba(166, 111, 137, 0.16);
+}
+
+.home-page .browser-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.home-page .browser-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rosa-claro);
+}
+
+.home-page .browser-dots span:nth-child(1) {
+    background: rgba(166, 111, 137, 0.65);
+}
+
+.home-page .browser-dots span:nth-child(2) {
+    background: rgba(184, 154, 104, 0.65);
+}
+
+.home-page .browser-address {
+    flex: 1;
+    max-width: 280px;
+    margin: 0 auto;
+    padding: 0.26rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(166, 111, 137, 0.14);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.72rem;
+    color: var(--texto-suave);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-page .browser-mockup-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(145deg, #FBF8FA 0%, #F3E9EF 100%);
+    overflow: hidden;
+}
+
+.home-page .browser-mockup-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* Preview Arquitetônico (enquanto não há print em public/) */
+.home-page .browser-placeholder {
+    height: 100%;
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(184, 154, 104, 0.18), transparent 45%),
+        linear-gradient(150deg, #FDFBFC 0%, #F2E7EE 100%);
+}
+
+.home-page .browser-placeholder-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(58, 36, 64, 0.08);
+}
+
+.home-page .ph-brand {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--roxo);
+}
+
+.home-page .ph-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.home-page .ph-links span {
+    width: 28px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(111, 91, 104, 0.22);
+}
+
+.home-page .browser-placeholder-hero {
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--roxo) 0%, #52315B 100%);
+    color: var(--branco-puro);
+    box-shadow: 0 12px 26px rgba(58, 36, 64, 0.18);
+}
+
+.home-page .ph-tag {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #E7D2AE;
+    margin-bottom: 0.3rem;
+}
+
+.home-page .ph-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 700;
+    color: var(--branco-puro);
+    line-height: 1.15;
+    margin: 0 0 0.25rem;
+}
+
+.home-page .ph-subtitle {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+.home-page .browser-placeholder-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+}
+
+.home-page .ph-mini-card {
+    padding: 0.65rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(166, 111, 137, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+}
+
+.home-page .ph-line {
+    display: block;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(111, 91, 104, 0.18);
+    width: 100%;
+}
+
+.home-page .ph-line-short {
+    width: 55%;
+    background: rgba(166, 111, 137, 0.42);
+}
+
+/* Narrativa do Case */
+.home-page .destaque-content {
+    text-align: left;
+}
+
+.home-page .destaque-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(217, 197, 208, 0.38);
+    border: 1px solid rgba(166, 111, 137, 0.24);
+    color: var(--roxo);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.home-page .destaque-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dourado), var(--rosa-escuro));
+}
+
+.home-page .destaque-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--roxo);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.5rem;
+}
+
+.home-page .destaque-institution {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--rosa-escuro);
+    line-height: 1.5;
+    margin: 0 0 1.25rem;
+}
+
+.home-page .destaque-divider {
+    display: block;
+    width: min(100%, 360px);
+    height: 1.5px;
+    margin: 0 0 1.4rem;
+    background: linear-gradient(
+        90deg,
+        var(--dourado) 0%,
+        var(--rosa-escuro) 60%,
+        rgba(166, 111, 137, 0) 100%
+    );
+    border-radius: 999px;
+}
+
+.home-page .destaque-text {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(0.94rem, 1.1vw, 1.01rem);
+    line-height: 1.8;
+    color: var(--texto-suave);
+    margin: 0 0 1rem;
+}
+
+.home-page .destaque-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1.35rem 0 1.85rem;
+}
+
+.home-page .destaque-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(166, 111, 137, 0.22);
+    color: var(--roxo);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.home-page .destaque-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+@media (max-width: 991px) {
+    .home-page .sobre-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+    }
+
+    .home-page .sobre-photo-wrapper {
+        max-width: 300px;
+    }
+
+    .home-page .sobre-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .home-page .sobre-divider {
+        width: min(85%, 320px);
+        margin: 0 auto 1.35rem;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            var(--dourado) 30%,
+            var(--rosa-escuro) 70%,
+            transparent 100%
+        );
+    }
+
+    .home-page .sobre-actions {
+        justify-content: center;
+    }
+
+    .home-page .atuacao-grid {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-page .destaque-showcase {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .home-page .destaque-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .home-page .destaque-divider {
+        width: min(85%, 280px);
+        margin: 0 auto 1.35rem;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            var(--dourado) 30%,
+            var(--rosa-escuro) 70%,
+            transparent 100%
+        );
+    }
+
+    .home-page .destaque-tags,
+    .home-page .destaque-actions {
+        justify-content: center;
+    }
+}
+
 @media (max-width: 768px) {
     .home-page section {
         padding: 70px 6%;
+    }
+
+    .home-page #Sobre.sobre-section,
+    .home-page #Projetos.atuacao-section,
+    .home-page #Destaque.destaque-section {
+        padding: 4rem 1.5rem;
     }
 
     .home-page h1 {
@@ -235,6 +1095,37 @@
 
     .home-page h2 {
         font-size: 1.8rem;
+    }
+
+    .home-page #Sobre.sobre-section,
+    .home-page #Projetos.atuacao-section,
+    .home-page #Destaque.destaque-section {
+        padding: 3.5rem 1.25rem;
+    }
+
+    .home-page .sobre-photo-wrapper {
+        max-width: 260px;
+    }
+
+    .home-page #Sobre .sobre-name,
+    .home-page #Projetos .section-editorial-title,
+    .home-page #Destaque .destaque-title {
+        font-size: clamp(1.95rem, 8.2vw, 2.35rem);
+    }
+
+    .home-page .sobre-actions,
+    .home-page .destaque-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .home-page .sobre-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .home-page .browser-placeholder-cards {
+        display: none;
     }
 
     .home-page .projeto-conteudo {

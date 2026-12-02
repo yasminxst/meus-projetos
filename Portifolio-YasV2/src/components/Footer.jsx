@@ -27,11 +27,11 @@ const Footer = () => {
               </ul>
             </div>
             <div className="col-6 col-lg-2">
-              <h6 className="text-white fw-bold mb-3">Marketing</h6>
+              <h6 className="text-white fw-bold mb-3">Atuação</h6>
               <ul className="list-unstyled small d-flex flex-column gap-2">
-                <li><p>Criação de portifólios</p></li>
-                <li><p>Secretária virtual</p></li>
-                <li><p>Social Media</p></li>
+                <li><a className="text-decoration-none" href="/#Projetos">Front-end &amp; Design</a></li>
+                <li><a className="text-decoration-none" href="/#Destaque">Portal Sebastiana</a></li>
+                <li><a className="text-decoration-none" href="/#Sobre">Sobre mim</a></li>
               </ul>
             </div>
             <div className="col-lg-4">
